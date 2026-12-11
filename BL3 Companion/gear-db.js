@@ -1,0 +1,560 @@
+const EXTRA_GEAR_DB = [
+  // ==================== REMAINING SHIELDS ====================
+  { id: "front_loader", name: "Front Loader", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Private Beans", rate: "15%", loc: "Athenas", dlc: "Base Game", red: "I'm a big fan of your work." },
+  { id: "big_boom_blaster", name: "Big Boom Blaster", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "The Unstoppable", rate: "15%", loc: "Ambermire (Eden-6)", dlc: "Base Game", red: "For the love of all that is holy..." },
+  { id: "black_hole", name: "Black Hole", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "Mogwai", rate: "15%", loc: "Voracious Canopy (Eden-6)", dlc: "Base Game", red: "You are the center of the universe." },
+  { id: "frozen_heart", name: "Frozen Heart", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Aurelia", rate: "15%", loc: "Blackbarrel Cellars (Eden-6)", dlc: "Base Game", red: "I feel nothing." },
+  { id: "snowshoe", name: "Frozen Snowshoe", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Wotan / Valkyrie Squad", rate: "15%", loc: "Midnight's Cairn", dlc: "Takedown: Maliwan", red: "It's cold outside." },
+  { id: "version_0m", name: "Version 0.m", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Valkyrie Squad / Wotan", rate: "15%", loc: "Midnight's Cairn", dlc: "Takedown: Maliwan", red: "Take the red pill." },
+  { id: "rough_rider", name: "Rough Rider", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Urist Enforcer", rate: "15%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "It takes more than that to kill a Bull Moose." },
+  { id: "brawler_ward", name: "Brawler Ward", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "Graveward", rate: "10%", loc: "The Floating Tomb (Eden-6)", dlc: "Base Game", red: "I'm a brawler, not a lover." },
+  { id: "red_suit", name: "Red Suit", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "Atomic / Sylestro", rate: "15%", loc: "Tazendeer Ruins (Nekrotafeyo)", dlc: "Base Game", red: "I'm melting!" },
+  { id: "back_ham", name: "Back Ham", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Baron Noggin", rate: "15%", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Don't look back." },
+  { id: "re_charger", name: "Re-Charger", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Urist Enforcer", rate: "15%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "Once more with feeling." },
+  { id: "berner", name: "Re-Charger Berner", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Valkyrie Squad", rate: "15%", loc: "Midnight's Cairn", dlc: "Takedown: Maliwan", red: "Feel the burn." },
+  { id: "nova_berner", name: "Nova Berner", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "The Hag of Fervor", rate: "50%", loc: "Trial of Fervor", dlc: "Base Game", red: "Not the bees!" },
+  { id: "impaler", name: "Impaler", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Countess", rate: "15%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: " Vlad would be proud." },
+  { id: "rectifier", name: "Rectifier", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Maxitrillion", rate: "15%", loc: "Voracious Canopy (Eden-6)", dlc: "Base Game", red: "Shocking." },
+  { id: "whiskey_tango", name: "Whiskey Tango Foxtrot", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Chupacabratch", rate: "15%", loc: "Athenas", dlc: "Base Game", red: "What the..." },
+  { id: "shooting_star", name: "Shooting Star", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "Sky Bullies", rate: "15%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "Make a wish." },
+  { id: "ward", name: "Moxxi's Embrace", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Moxxi Tip Jar", rate: "100%", loc: "Sanctuary III", dlc: "DLC 1: Handsome Jackpot", red: "Love hurts." },
+  { id: "void_rift", name: "Void Rift", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Empowered Scholar", rate: "15%", loc: "Dustbound Archives (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Stare into the abyss." },
+  { id: "torch", name: "Torch", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Shiverous the Unscathed", rate: "15%", loc: "Negul Neshai (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Light the way." },
+  { id: "watts", name: "0.m", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Wotan the Invincible", rate: "15%", loc: "Midnight's Cairn", dlc: "Takedown: Maliwan", red: "Resistance is futile." },
+  { id: "messy_breakup", name: "Messy Breakup", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "GenIVIV", rate: "15%", loc: "Voracious Canopy (Eden-6)", dlc: "Base Game", red: "It's not you, it's me." },
+  { id: "scream_of_terror", name: "Scream of Terror", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "Captain Haunt", rate: "15%", loc: "The Heck Hole", dlc: "Bloody Harvest", red: "Boo!" },
+  { id: "firewall", name: "Firewall", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Franco Firewall", rate: "15%", loc: "Villa Ultraviolet", dlc: "Revenge of the Cartels", red: "Access denied." },
+  { id: "wattson", name: "Wattson", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Josie Byte", rate: "15%", loc: "Villa Ultraviolet", dlc: "Revenge of the Cartels", red: "Elementary." },
+  { id: "asclepius", name: "Asclepius", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Anathema the Relentless", rate: "15%", loc: "Minos Prime", dlc: "Takedown: Guardian", red: "Physician, heal thyself." },
+  { id: "initiative", name: "Initiative", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "Vincent", rate: "33%", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Roll for it." },
+  { id: "double_downer", name: "Double Downer", cat: "Shield", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Double Down", rate: "100% (Quest)", loc: "The Spendopticon", dlc: "DLC 1: Handsome Jackpot", red: "All in." },
+  { id: "ember_purge_shield", name: "Faulty Star", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "Locomöbius / Evil Lilith", rate: "15%", loc: "Sapphire's Run / Castle Crimson", dlc: "DLC 4: Psycho Krieg", red: "The fault is in our stars." },
+  { id: "gas_mask", name: "Gas Mask", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Are you my mummy?" },
+  { id: "madcap", name: "Madcap", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Heavy is the head." },
+  { id: "mana_well", name: "Mana Well", cat: "Shield", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Vault Card 1", rate: "100% (Keys)", loc: "Vault Card Menu", dlc: "DLC 6: Director's Cut", red: "Out of mana." },
+  { id: "super_soldier", name: "Super Soldier", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Vault Card 1", rate: "100% (Keys)", loc: "Vault Card Menu", dlc: "DLC 6: Director's Cut", red: "I can do this all day." },
+  { id: "pyre_shield", name: "Pyre of Stars", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: true, source: "Vault Card 3", rate: "100% (Keys)", loc: "Vault Card Menu", dlc: "DLC 6: Director's Cut", red: "Burn bright." },
+
+  // ==================== REMAINING GRENADES ====================
+  { id: "quasar", name: "Quasar", cat: "Grenade", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Wick and Warty", rate: "15%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "E=mc^2" },
+  { id: "storm_front", name: "Storm Front", cat: "Grenade", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Rakkman / Quartermaster", rate: "15%", loc: "Carnivora / Bloodsun Canyon", dlc: "Base Game", red: "Sometimes lightning DOES strike twice." },
+  { id: "fastball", name: "Fastball", cat: "Grenade", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Phoenix", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Forget the curveball Ricky, give him the heater." },
+  { id: "firestorm", name: "Firestorm", cat: "Grenade", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Aurelia", rate: "15%", loc: "Blackbarrel Cellars (Eden-6)", dlc: "Base Game", red: "It's raining fire!" },
+  { id: "surge", name: "Surge", cat: "Grenade", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Manvark", rate: "15%", loc: "Konrad's Hold (Pandora)", dlc: "Base Game", red: "Bouncing Betty." },
+  { id: "nagata", name: "Nagata", cat: "Grenade", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Rakkman", rate: "15%", loc: "Carnivora (Pandora)", dlc: "Base Game", red: "Beltalowda!" },
+  { id: "epicenter", name: "Epicenter", cat: "Grenade", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "The Graveward", rate: "10%", loc: "The Floating Tomb (Eden-6)", dlc: "Base Game", red: "Magnitude 10." },
+  { id: "tran_fusion", name: "Tran-fusion", cat: "Grenade", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Indo Tyrant", rate: "15%", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "Give and take." },
+  { id: "red_queen", name: "Red Queen", cat: "Grenade", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Jabbermogwai", rate: "15%", loc: "Voracious Canopy (Eden-6)", dlc: "Base Game", red: "Off with their heads!" },
+  { id: "widowmaker", name: "Widowmaker", cat: "Grenade", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Thunk and Sloth", rate: "15%", loc: "Konrad's Hold (Pandora)", dlc: "Base Game", red: "Step into my parlor." },
+  { id: "moxxis_bouncing_pair", name: "Moxxi's Bouncing Pair", cat: "Grenade", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Baron Noggin", rate: "15%", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Double trouble." },
+  { id: "chupa_organ", name: "Chupa's Organ", cat: "Grenade", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Chupacabratch", rate: "15%", loc: "Athenas", dlc: "Base Game", red: "Suck it dry." },
+  { id: "tina_hippity", name: "Tina's Hippity Hopper", cat: "Grenade", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Shitaki", rate: "15%", loc: "Konrad's Hold (Pandora)", dlc: "Base Game", red: "Hippity hoppity!" },
+  { id: "ultraball", name: "Ultraball", cat: "Grenade", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Wick and Warty", rate: "15%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "Gotta catch 'em all." },
+  { id: "nukem_grenade", name: "Lightspeed", cat: "Grenade", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Anathema the Relentless", rate: "15%", loc: "Minos Prime", dlc: "Takedown: Guardian", red: "Ludicrous speed!" },
+  { id: "acid_burn", name: "Acid Burn", cat: "Grenade", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Gorgeous Armada", rate: "33%", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Hack the planet!" },
+  { id: "core_buster", name: "Core Buster", cat: "Grenade", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Fabricator", rate: "33%", loc: "Jack's Secret (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Meltdown imminent." },
+  { id: "doc_hinas", name: "Doc Hina's Miracle Bomb", cat: "Grenade", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Miracle Elixir Fixer", rate: "100% (Quest)", loc: "Vestige (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Cures what ails ya." },
+  { id: "hot_spring", name: "Hot Spring", cat: "Grenade", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "SpongeBoss BulletPants", rate: "15%", loc: "Benediction of Pain (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Relax and unwind." },
+  { id: "holy_grail", name: "Holy Grail", cat: "Grenade", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Choose wisely." },
+  { id: "mesmer", name: "Mesmer", cat: "Grenade", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Tyrant of Instinct / Trial Bosses", rate: "15%", loc: "Trial of Instinct", dlc: "Base Game", red: "Look into my eyes." },
+  { id: "diamond_butt_bomb", name: "Diamond Butt Bomb", cat: "Grenade", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Deluxe Edition Mail", rate: "100%", loc: "In-Game Mail", dlc: "Base Game", red: "Butt Stallion says hello!" },
+  { id: "cheddar_shredder", name: "Cheddar Shredder", cat: "Grenade", mfg: "Tediore", rarity: "Unique", farmable: false, source: "Deluxe Edition Mail", rate: "100%", loc: "In-Game Mail", dlc: "Base Game", red: "Make it rain!" },
+
+  // ==================== REMAINING CLASS MODS ====================
+  // ZANE
+  { id: "infiltrator", name: "Infiltrator (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Hag of Fervor", rate: "50%", loc: "Trial of Fervor", dlc: "Base Game", red: "Unseen, unheard." },
+  { id: "shockerator", name: "Shockerator (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Tink of Cunning", rate: "50%", loc: "Trial of Cunning", dlc: "Base Game", red: "Surprise!" },
+  { id: "techspert", name: "Techspert (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Sera of Supremacy", rate: "50%", loc: "Trial of Supremacy", dlc: "Base Game", red: "Have you tried turning it off and on again?" },
+  { id: "cold_warrior", name: "Cold Warrior (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Skag of Survival", rate: "50%", loc: "Trial of Survival", dlc: "Base Game", red: "Stay frosty." },
+  { id: "antifreeze", name: "Antifreeze (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Arbalest of Discipline", rate: "50%", loc: "Trial of Discipline", dlc: "Base Game", red: "Keep moving." },
+  { id: "conductor", name: "Conductor (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Empowered Scholar", rate: "15%", loc: "Dustbound Archives (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "All aboard!" },
+  { id: "hustler", name: "Hustler (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Locomöbius", rate: "15%", loc: "Sapphire's Run (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Every day I'm..." },
+  { id: "spy", name: "Spy (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "The name's Flynt." },
+
+  // AMARA
+  { id: "breaker", name: "Breaker (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Arbalest of Discipline", rate: "50%", loc: "Trial of Discipline", dlc: "Base Game", red: "I break things." },
+  { id: "dragon_amara", name: "Dragon (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Sera of Supremacy", rate: "50%", loc: "Trial of Supremacy", dlc: "Base Game", red: "Enter the dragon." },
+  { id: "elementalist", name: "Elementalist (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Tink of Cunning", rate: "50%", loc: "Trial of Cunning", dlc: "Base Game", red: "Captain Planet." },
+  { id: "nimbus", name: "Nimbus (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Tyrant of Instinct", rate: "50%", loc: "Trial of Instinct", dlc: "Base Game", red: "Head in the clouds." },
+  { id: "golden_rule", name: "Golden Rule (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Jackbot / Scraptrap Prime", rate: "30%", loc: "VIP Tower / The Compactor", dlc: "DLC 1: Handsome Jackpot", red: "Do unto others." },
+  { id: "stone", name: "Stone (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Kritchy / Amach", rate: "15%", loc: "Cursehaven (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Solid as a rock." },
+  { id: "muse", name: "Muse (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Evil Lilith", rate: "15%", loc: "Castle Crimson (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Inspire violence." },
+  { id: "kensei", name: "Kensei (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Way of the sword." },
+  { id: "deaths_blessing", name: "Death's Blessing (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "A gift from beyond." },
+
+  // MOZE
+  { id: "bloodletter", name: "Bloodletter (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Skag of Survival", rate: "50%", loc: "Trial of Survival", dlc: "Base Game", red: "For the blood god." },
+  { id: "rocket_eer", name: "Rocketeer (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Tink of Cunning", rate: "50%", loc: "Trial of Cunning", dlc: "Base Game", red: "Fly me to the moon." },
+  { id: "bear_trooper", name: "Bear Trooper (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Arbalest of Discipline", rate: "50%", loc: "Trial of Discipline", dlc: "Base Game", red: "Bear force one." },
+  { id: "raging_bear", name: "Raging Bear (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Billy, the Anointed", rate: "15%", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "Don't poke the bear." },
+  { id: "green_monster", name: "Green Monster (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Jackbot / Loco Chantelle", rate: "30%", loc: "VIP Tower (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Jealousy is ugly." },
+  { id: "sapper", name: "Sapper (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Eista / Wendigo", rate: "15%", loc: "Skittermaw Basin / Cankerwood", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Never let go of the trigger." },
+  { id: "flare", name: "Flare (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Evil Brick / Evil Mordecai", rate: "15%", loc: "Vaulthalla (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Signal boost." },
+  { id: "eternal_flame", name: "Eternal Flame (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Burn forever." },
+  { id: "heat_exchanger", name: "Heat Exchanger (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "Keep cool." },
+
+  // FL4K
+  { id: "de4deye", name: "DE4DEYE (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Tink of Cunning", rate: "50%", loc: "Trial of Cunning", dlc: "Base Game", red: "One shot, one kill." },
+  { id: "friend_bot", name: "Friend-Bot (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Skag of Survival", rate: "50%", loc: "Trial of Survival", dlc: "Base Game", red: "Good boy!" },
+  { id: "rakk_commander", name: "Rakk Commander (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Sera of Supremacy", rate: "50%", loc: "Trial of Supremacy", dlc: "Base Game", red: "Flight of the Valkyries." },
+  { id: "red_fang", name: "Red Fang (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Tyrant of Instinct", rate: "50%", loc: "Trial of Instinct", dlc: "Base Game", red: "Look at me!" },
+  { id: "r4kk_p4k", name: "R4kk P4k (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Tink of Cunning (Mayhem 4+)", rate: "50%", loc: "Trial of Cunning", dlc: "Base Game", red: "Birdemic." },
+  { id: "st4ckbot", name: "St4ckbot (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Jackbot", rate: "30%", loc: "VIP Tower (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Crit happens." },
+  { id: "tr4iner", name: "Tr4iner (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Empowered Grawn / Xam", rate: "15%", loc: "Negul Neshai / Heart's Desire", dlc: "DLC 2: Guns, Love, and Tentacles", red: "I choose you!" },
+  { id: "peregrine", name: "Peregrine (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Dr. Benedict", rate: "15%", loc: "Benediction of Pain (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Fastest bird alive." },
+  { id: "cmdl3t", name: "CMDL3T (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Sic 'em!" },
+  { id: "roll_reversal", name: "Roll Reversal (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "Uno reverse." },
+
+  // ==================== REMAINING ARTIFACTS ====================
+  { id: "deathless", name: "Deathless", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Phoenix", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "What is dead may never die." },
+  { id: "elemental_projector", name: "Elemental Projector (Base)", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Graveward / World Drop", rate: "15%", loc: "The Floating Tomb (Eden-6)", dlc: "Base Game", red: "Embrace the elements." },
+  { id: "white_elephant", name: "White Elephant", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Agonizer 9000", rate: "15%", loc: "Guts of Carnivora (Pandora)", dlc: "Base Game", red: "Sticky situation." },
+  { id: "commander_planetoid", name: "Commander Planetoid", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Sheega", rate: "15%", loc: "Devil's Razor (Pandora)", dlc: "Base Game", red: "By your powers combined!" },
+  { id: "static_charge", name: "Static Charge", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Artemis", rate: "15%", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "ZAP!" },
+  { id: "cutpurse_launch_pad", name: "Launch Pad", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Red Rain / Blue Fire", rate: "15%", loc: "Slaughterstar 3000", dlc: "Base Game", red: "3, 2, 1, liftoff!" },
+  { id: "splatter_gun", name: "Splatter Gun", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Road Dog", rate: "10%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Slide and shoot." },
+  { id: "grave", name: "Grave", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "The Graveward", rate: "10%", loc: "The Floating Tomb (Eden-6)", dlc: "Base Game", red: "One foot in." },
+  { id: "loaded_dice", name: "Loaded Dice", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Agonizer 9000", rate: "15%", loc: "Guts of Carnivora (Pandora)", dlc: "Base Game", red: "Feeling lucky?" },
+  { id: "moxxis_endowment", name: "Moxxi's Endowment", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Tink-Train", rate: "15%", loc: "Guts of Carnivora (Pandora)", dlc: "Base Game", red: "Learn fast." },
+  { id: "pull_out_method", name: "Pull Out Method", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Captain Traunt", rate: "15%", loc: "Athenas", dlc: "Base Game", red: "Always works." },
+  { id: "rocket_boots", name: "Rocket Boots", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Tink-Train", rate: "15%", loc: "Guts of Carnivora (Pandora)", dlc: "Base Game", red: "To infinity!" },
+  { id: "safegaurd", name: "Safeguard", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Urist Enforcer", rate: "15%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "Safety first." },
+  { id: "phoenix_tears", name: "Phoenix Tears", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Phoenix", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Rise from the ashes." },
+  { id: "electric_banjo", name: "Electric Banjo", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "The Billies (Psychobillies)", rate: "20%", loc: "Ambermire (Eden-6)", dlc: "Base Game", red: "Paddle faster!" },
+  { id: "lunacy", name: "Lunacy", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Empowered Grawn", rate: "15%", loc: "Negul Neshai (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Madness takes its toll." },
+  { id: "toboggan", name: "Toboggan", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Sledding time!" },
+  { id: "holy_stone", name: "Mysterious Artifact", cat: "Artifact", mfg: "Eridian", rarity: "Unique", farmable: false, source: "Quest: Mysteriouslier", rate: "100% (Quest)", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "See the unseen." },
+  { id: "schlooter", name: "Shlooter", cat: "Artifact", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "Vault Card 2", rate: "100% (Keys)", loc: "Vault Card Menu", dlc: "DLC 6: Director's Cut", red: "Looting is a lifestyle." },
+  
+  // ==================== REMAINING PISTOLS ====================
+  // ATLAS PISTOLS
+  { id: "linoge", name: "Linoge", cat: "Pistol", mfg: "COV", rarity: "Legendary", farmable: true, source: "Lavender Crawly", rate: "15%", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "I am the king of the world!" },
+  { id: "linc", name: "Linc", cat: "Pistol", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Anointed Alpha", rate: "15%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "Power is everything." },
+  { id: "peacemonger", name: "Peacemonger", cat: "Pistol", mfg: "Atlas", rarity: "Unique", farmable: false, source: "Quest: Space-Laser Tag", rate: "100% (Quest)", loc: "Skywell-27 (Promethea)", dlc: "Base Game", red: "Peace through superior firepower." },
+  { id: "replay", name: "Atlas Replay", cat: "Pistol", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "Rewind and repeat." },
+
+  // COV PISTOLS
+  { id: "skeksil", name: "Skeksil", cat: "Pistol", mfg: "COV", rarity: "Legendary", farmable: true, source: "Skrakk", rate: "15%", loc: "Ascension Bluff (Pandora)", dlc: "Base Game", red: "Get back, spitter!" },
+  { id: "pestilence", name: "Pestilence", cat: "Pistol", mfg: "COV", rarity: "Legendary", farmable: true, source: "Heckle and Hyde", rate: "15%", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "I am the plague." },
+  { id: "moar_linoge", name: "Psycho Stabber", cat: "Pistol", mfg: "COV", rarity: "Legendary", farmable: true, source: "Borman Nates", rate: "15%", loc: "Meridian Outskirts (Promethea)", dlc: "Base Game", red: "Fa-fa-fa-fa, fa-fa-fa-fa-fa-far better." },
+  { id: "gargoyle", name: "Gargoyle", cat: "Pistol", mfg: "COV", rarity: "Legendary", farmable: true, source: "Dickon Goyle", rate: "33%", loc: "The Blastplains (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Stone by day, warriors by night." },
+  { id: "hydrafrost", name: "Hydrafrost", cat: "Pistol", mfg: "COV", rarity: "Legendary", farmable: true, source: "Shiverous the Unscathed", rate: "15%", loc: "Negul Neshai (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Cut off one head..." },
+  { id: "chad", name: "Extreme Hangin' Chadd", cat: "Pistol", mfg: "COV", rarity: "Unique", farmable: false, source: "Quest: Swamp Bro", rate: "100% (Quest)", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "Never runs out!" },
+
+  // DAHL PISTOLS
+  { id: "aaa", name: "AAA", cat: "Pistol", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Wick and Warty", rate: "15%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "Batteries not included." },
+  { id: "nemesis", name: "Nemesis", cat: "Pistol", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Mouthpiece", rate: "15%", loc: "Ascension Bluff (Pandora)", dlc: "Base Game", red: "A righteous infliction of retribution." },
+  { id: "night_flyer", name: "Night Flyer", cat: "Pistol", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Rakkman", rate: "15%", loc: "Carnivora (Pandora)", dlc: "Base Game", red: "I have one rule." },
+  { id: "omni_cannon", name: "Omniloader", cat: "Pistol", mfg: "Dahl", rarity: "Unique", farmable: false, source: "Quest: The Feeble and the Furious", rate: "100% (Quest)", loc: "Devil's Razor (Pandora)", dlc: "Base Game", red: "Reloads everything!" },
+  { id: "auto_aime_pistol", name: "Boogeyman Pistol (9-Volt)", cat: "Pistol", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Killavolt", rate: "16.5%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "Shocking, isn't it?" },
+
+  // HYPERION PISTOLS
+  { id: "invader_pistol", name: "The Companion", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Anointed X-2 / X-3", rate: "15%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "You can't take the sky from me." },
+  { id: "king_bitch", name: "Bitch (Pistol - Infiltrator)", cat: "Pistol", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Sell Out", rate: "100% (Quest)", loc: "Ambermire (Eden-6)", dlc: "Base Game", red: "Hey there, superfan!" },
+
+  // JAKOBS PISTOLS
+  { id: "flood", name: "The Flood", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Muldock, the Anointed", rate: "15%", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "Take us!" },
+  { id: "duc", name: "The Duc", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Rampager", rate: "15%", loc: "The Forgotten Basilica (Promethea)", dlc: "Base Game", red: "A bit of the old ultra-violence." },
+  { id: "unforgiven", name: "Unforgiven", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Indo Tyrant", rate: "15%", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "It's a hell of a thing..." },
+  { id: "wagon_wheel", name: "Wagon Wheel", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Queen Ant Wanette", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Keep on rollin'." },
+  { id: "queens_call", name: "Queen's Call", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Tyreen the Destroyer", rate: "15%", loc: "Destroyer's Rift (Pandora)", dlc: "Base Game", red: "Life is ours, we live it our way." },
+  { id: "amazing_grace", name: "Amazing Grace", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: false, source: "Quest: Life of the Party", rate: "100% (Quest)", loc: "Devil's Razor (Pandora)", dlc: "Base Game", red: "How sweet the sound." },
+  { id: "lucky_7", name: "Lucky 7", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Scraptrap Prime", rate: "33%", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Feeling lucky, punk?" },
+  { id: "little_yeeti", name: "Little Yeeti", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "The Yeti", rate: "15%", loc: "Skittermaw Basin (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "YEET!" },
+  { id: "love_drill", name: "Love Drill", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Eleanor and the Heart", rate: "15%", loc: "Heart's Desire (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Drill into my heart." },
+  { id: "seventh_sense", name: "Seventh Sense", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: false, source: "Quest: Cold Case: Forgotten Answers", rate: "100% (Quest)", loc: "The Lodge (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "I see dead people." },
+  { id: "bloom", name: "Bloom", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "The Ruiner", rate: "33%", loc: "Crater's Edge (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Watch it blossom." },
+  { id: "quickdraw", name: "Quickdraw", cat: "Pistol", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: The Quick and the Quickerer", rate: "100% (Quest)", loc: "Vestige (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Draw!" },
+  { id: "trickshot", name: "Trickshot", cat: "Pistol", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Off the wall." },
+
+  // MALIWAN PISTOLS
+  { id: "thunderball_fists", name: "Thunderball Fists", cat: "Pistol", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Sky Bullies", rate: "15%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "I can have such a thing?" },
+  { id: "superball", name: "Superball", cat: "Pistol", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Tink-Train", rate: "15%", loc: "Guts of Carnivora (Pandora)", dlc: "Base Game", red: "It's-a me!" },
+  { id: "hyper_hydrator", name: "Hyper-Hydrator", cat: "Pistol", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Quest: Capture the Frag", rate: "100% (Quest)", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Stay hydrated." },
+  { id: "frozen_devil", name: "Frozen Devil", cat: "Pistol", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "DJ DeadSk4g", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Cold as ice." },
+  { id: "stark_krakatoa_pistol", name: "Beacon", cat: "Pistol", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Urist Enforcer / Jerrick Logan", rate: "33%", loc: "Bloodsun Canyon (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "A light in the dark." },
+  { id: "grease_trap", name: "Grease Trap", cat: "Pistol", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Roaster / The Tenderizer", rate: "15%", loc: "Villa Ultraviolet", dlc: "Revenge of the Cartels", red: "Fire it up!" },
+  { id: "void_torrent", name: "SF Force (Pistol)", cat: "Pistol", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Quest: Malevolent Practice", rate: "100% (Quest)", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "Feel the force." },
+
+  // TEDIORE PISTOLS
+  { id: "bangarang", name: "Bangarang", cat: "Pistol", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Blinding Banshee", rate: "15%", loc: "Desolation's Edge (Nekrotafeyo)", dlc: "Base Game", red: "Rufio! Rufio!" },
+  { id: "gunerang", name: "Gunerang", cat: "Pistol", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Indo Tyrant", rate: "15%", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "Give it a burl." },
+  { id: "scoville", name: "Scorpio XL", cat: "Pistol", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Scraptrap Prime", rate: "33%", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Get over here!" },
+  { id: "execute", name: "S3RV-80S-EXECUTE", cat: "Pistol", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "General Traunt (Mayhem 4+)", rate: "16.5%", loc: "Desolation's Edge (Nekrotafeyo)", dlc: "Base Game", red: "Execute order 66." },
+  { id: "brightside_pistol", name: "Baby Maker (Standard)", cat: "Pistol", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Brood Mother", rate: "15%", loc: "The Pyre of Stars (Nekrotafeyo)", dlc: "Base Game", red: "We're gonna need a bigger crib." },
+
+  // TORGUE PISTOLS
+  { id: "devastator", name: "Devastator", cat: "Pistol", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Tink of Cunning", rate: "50%", loc: "Trial of Cunning", dlc: "Base Game", red: "Hail to the king, baby." },
+  { id: "echo", name: "Breeder", cat: "Pistol", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Heckle and Hyde", rate: "15%", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "One becomes many." },
+  { id: "roisen_thorns", name: "Roisen's Thorns", cat: "Pistol", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Princess Tarantella II", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Where there is pleasure, there is pain." },
+  { id: "occultist", name: "Occultist", cat: "Pistol", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Troy Calypso", rate: "15%", loc: "The Great Vault (Pandora)", dlc: "Base Game", red: "Ritual sacrifice." },
+  { id: "moonfire", name: "Moonfire", cat: "Pistol", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Wotan the Invincible", rate: "18%", loc: "Midnight's Cairn", dlc: "Takedown: Maliwan", red: "Shoot for the moon." },
+  { id: "craps", name: "Craps", cat: "Pistol", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Jackbot", rate: "30%", loc: "VIP Tower (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Snake eyes!" },
+  { id: "scoville_pistol", name: "Scoville", cat: "Pistol", mfg: "Torgue", rarity: "Legendary", farmable: false, source: "Crew Challenge: Torgue's Hot Sauces", rate: "100% (Challenge)", loc: "Handsome Jackpot", dlc: "DLC 1: Handsome Jackpot", red: "Feel the burn!" },
+  { id: "prompt_critical", name: "Prompt Critical", cat: "Pistol", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Evil Lilith", rate: "15%", loc: "Castle Crimson (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "System failure." },
+
+  // VLADOF PISTOLS
+  { id: "infinity", name: "Infinity", cat: "Pistol", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Anointed Alpha", rate: "15%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "It's closer than you think! (no it isn't)" },
+  { id: "magnificent", name: "Magnificent", cat: "Pistol", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Jabbermogwai", rate: "15%", loc: "Voracious Canopy (Eden-6)", dlc: "Base Game", red: "Seven times the fun." },
+  { id: "miscreant", name: "Miscreant", cat: "Pistol", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Quartermaster", rate: "33%", loc: "Bloodsun Canyon (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Cause a little trouble." },
+  { id: "res", name: "Res", cat: "Pistol", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Get back up!" },
+
+  // ==================== REMAINING SMGs ====================
+  // DAHL SMGs
+  { id: "night_hawkin", name: "Night Hawkin", cat: "SMG", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Demoskaggon", rate: "15%", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Stranger than things." },
+  { id: "sleeping_giant", name: "Sleeping Giant", cat: "SMG", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "One Punch", rate: "15%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "Infinite potential." },
+  { id: "vanquisher", name: "Vanquisher", cat: "SMG", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Archer Rowe", rate: "15%", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Slide into victory." },
+  { id: "ripper", name: "Ripper", cat: "SMG", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Baron Noggin", rate: "15%", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Up close and personal." },
+  { id: "hellfire", name: "Hellfire", cat: "SMG", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Jabbermogwai", rate: "15%", loc: "Voracious Canopy (Eden-6)", dlc: "Base Game", red: "We don't need no water..." },
+  { id: "em_p5", name: "EM-P5", cat: "SMG", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Agonizer 9000 (Mayhem 4+)", rate: "16.5%", loc: "Guts of Carnivora (Pandora)", dlc: "Base Game", red: "Run and gun." },
+  { id: "boomer", name: "Boomer", cat: "SMG", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Scraptrap Prime", rate: "33%", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "OK, Boomer." },
+  { id: "blood_starved_beast", name: "Blood-Starved Beast", cat: "SMG", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Evil Lilith", rate: "15%", loc: "Castle Crimson (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Fear the old blood." },
+  { id: "torrent", name: "Torrent", cat: "SMG", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "A flood of bullets." },
+
+  // HYPERION SMGs
+  { id: "crossroad", name: "Crossroad", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Katagawa Ball", rate: "15%", loc: "Skywell-27 (Promethea)", dlc: "Base Game", red: "Come together." },
+  { id: "bitch", name: "Bitch", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Tyrant of Instinct", rate: "50%", loc: "Trial of Instinct", dlc: "Base Game", red: "Yeah, I'm back." },
+  { id: "handsome_jackhammer", name: "Handsome Jackhammer", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Handsome Jackie", rate: "15%", loc: "Skywell-27 (Promethea)", dlc: "Base Game", red: "You're welcome!" },
+  { id: "predatory_lending", name: "Predatory Lending", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Lavender Crawly", rate: "15%", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Money is power." },
+  { id: "cheapshot", name: "Cheap Tips", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Loco Chantelle", rate: "33%", loc: "VIP Tower (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Keep the change." },
+  { id: "oldridian", name: "Oldridian", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Amach / Empowered Grawn", rate: "15%", loc: "Cursehaven / Negul Neshai", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Shift your reality." },
+  { id: "proprietary_license", name: "Proprietary License", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Hydragoian", rate: "33%", loc: "Ashfall Peaks (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "All rights reserved." },
+  { id: "smog", name: "Smog", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Scourge the Invincible Martyr", rate: "15%", loc: "Minos Prime", dlc: "Takedown: Guardian", red: "Breathe deep." },
+  { id: "pricker", name: "Pricker", cat: "SMG", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Miracle Elixir Fixer", rate: "100% (Quest)", loc: "Vestige (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Watch out for the thorns." },
+
+  // MALIWAN SMGs
+  { id: "cutsman", name: "Cutsman", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Borman Nates", rate: "15%", loc: "Meridian Outskirts (Promethea)", dlc: "Base Game", red: "Slice and dice." },
+  { id: "westergun", name: "Westergun", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Private Beans", rate: "80%", loc: "Athenas", dlc: "Base Game", red: "Go west, young man." },
+  { id: "tsunami", name: "Tsunami", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Katagawa Ball", rate: "15%", loc: "Skywell-27 (Promethea)", dlc: "Base Game", red: "Ride the wave." },
+  { id: "devoted", name: "Devoted", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "The Unstoppable", rate: "15%", loc: "Ambermire (Eden-6)", dlc: "Base Game", red: "Hopelessly devoted to you." },
+  { id: "destructor_spinner", name: "Destructo Spinner", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Billy, the Anointed", rate: "15%", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "Spin to win!" },
+  { id: "cloud_kill", name: "Cloud Kill", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: false, source: "Story: Beneath the Meridian", rate: "100% (Story)", loc: "Neon Arterial (Promethea)", dlc: "Base Game", red: "For Maya." },
+  { id: "kybs_worth", name: "Kyb's Worth", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Wotan the Invincible", rate: "18%", loc: "Midnight's Cairn", dlc: "Takedown: Maliwan", red: "Stand in the circle!" },
+  { id: "ion_laser", name: "ION LASER", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Evil St. Lawrence", rate: "33%", loc: "The Spendopticon (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Charging my laser!" },
+  { id: "embers_purge", name: "Ember's Purge", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: false, source: "Crew Challenge: Ember's Statues", rate: "100% (Challenge)", loc: "Handsome Jackpot", dlc: "DLC 1: Handsome Jackpot", red: "Burn it all down." },
+  { id: "sf_force", name: "SF Force", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Baron Noggin", rate: "15%", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Musical mayhem." },
+  { id: "dna", name: "D.N.A.", cat: "SMG", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "General Traunt (Mayhem 6+)", rate: "16.5%", loc: "Desolation's Edge (Nekrotafeyo)", dlc: "Base Game", red: "Double helix." },
+  { id: "crit", name: "Moxxi's Crit", cat: "SMG", mfg: "Maliwan", rarity: "Unique", farmable: true, source: "Moxxi Tip Jar", rate: "100%", loc: "Sanctuary III", dlc: "Base Game", red: "Slippery when wet." },
+  { id: "vibra_pulse", name: "Vibra-Pulse", cat: "SMG", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Crew Challenge: Claptrap Parts", rate: "100% (Challenge)", loc: "Sanctuary III", dlc: "Base Game", red: "Good vibrations." },
+
+  // TEDIORE SMGs
+  { id: "ten_gallon", name: "Ten Gallon", cat: "SMG", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Maxitrillion", rate: "15%", loc: "Voracious Canopy (Eden-6)", dlc: "Base Game", red: "Yeehaw!" },
+  { id: "long_musket", name: "Long Musket", cat: "SMG", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Chupacabratch", rate: "15%", loc: "Athenas", dlc: "Base Game", red: "Not a flamethrower." },
+  { id: "smart_gun", name: "Smart-Gun XXL", cat: "SMG", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Gigamind", rate: "15%", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Brain power!" },
+  { id: "baby_maker_smg", name: "Pat Mk. III", cat: "SMG", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "SpongeBoss BulletPants", rate: "15%", loc: "Benediction of Pain (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "I'm ready!" },
+  { id: "boogeyman_smg", name: "P.A.T. Mk. I / II", cat: "SMG", mfg: "Tediore", rarity: "Unique", farmable: false, source: "Quest: Check, Please", rate: "100% (Quest)", loc: "Sapphire's Run (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Prototype." },
+
+  // ==================== REMAINING ASSAULT RIFLES ====================
+  // ATLAS ASSAULT RIFLES
+  { id: "rebels_roar", name: "Rebel Yell", cat: "Assault Rifle", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Private Beans", rate: "15%", loc: "Athenas", dlc: "Base Game", red: "I'm a rebel, Dottie, a rebel." },
+  { id: "carrier", name: "The Carrier", cat: "Assault Rifle", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Tyreen the Destroyer", rate: "15%", loc: "Destroyer's Rift (Pandora)", dlc: "Base Game", red: "More than one way to skin a skag." },
+  { id: "portal_rifle", name: "Portal Rifle (Dahl)", cat: "Assault Rifle", mfg: "Dahl", rarity: "Unique", farmable: false, source: "Quest: Swamped", rate: "100% (Quest)", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "Now you're thinking with portals." },
+
+  // COV ASSAULT RIFLES
+  { id: "sawbar", name: "Sawbar", cat: "Assault Rifle", mfg: "COV", rarity: "Legendary", farmable: true, source: "The Hot Karl", rate: "15%", loc: "Konrad's Hold (Pandora)", dlc: "Base Game", red: "The sweet spot." },
+  { id: "pain_is_power", name: "Pain is Power", cat: "Assault Rifle", mfg: "COV", rarity: "Legendary", farmable: true, source: "Arbalest of Discipline", rate: "50%", loc: "Trial of Discipline", dlc: "Base Game", red: "No pain, no gain." },
+  { id: "ember_ar", name: "Ember's Blaze", cat: "Assault Rifle", mfg: "COV", rarity: "Legendary", farmable: true, source: "Evil Brick / Evil Mordecai", rate: "15%", loc: "Vaulthalla (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Kindle the flame." },
+  { id: "blister", name: "Blister", cat: "Assault Rifle", mfg: "COV", rarity: "Unique", farmable: false, source: "Quest: Demon in the Dark", rate: "100% (Quest)", loc: "Benediction of Pain (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Don't pop it." },
+
+  // DAHL ASSAULT RIFLES
+  { id: "star_helix", name: "Star Helix", cat: "Assault Rifle", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Princess Tarantella II", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Follow the stars." },
+  { id: "kaos", name: "Kaos", cat: "Assault Rifle", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Captain Traunt", rate: "16.5%", loc: "Athenas", dlc: "Base Game", red: "Chaos reigns." },
+  { id: "warlord", name: "Warlord", cat: "Assault Rifle", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Azalea", rate: "15%", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "Victory is mine." },
+  { id: "barrages", name: "Barrage", cat: "Assault Rifle", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Preston / Trial Bosses", rate: "15%", loc: "Tazendeer Ruins (Nekrotafeyo)", dlc: "Base Game", red: "Incoming!" },
+  { id: "hail", name: "Moxxi's Hail", cat: "Assault Rifle", mfg: "Dahl", rarity: "Unique", farmable: true, source: "Moxxi Tip Jar", rate: "100%", loc: "Sanctuary III", dlc: "Base Game", red: "Reign of fire." },
+  { id: "souls_ar", name: "Rebound", cat: "Assault Rifle", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "Bounce back." },
+  { id: "honey_bun", name: "Honey Bun", cat: "Assault Rifle", mfg: "Dahl", rarity: "Unique", farmable: false, source: "Quest: Broken Hearts Day Reward", rate: "100% (Event)", loc: "Sanctuary III", dlc: "Broken Hearts Day", red: "Sweet like honey." },
+
+  // JAKOBS ASSAULT RIFLES
+  { id: "gatling_gun", name: "Lead Sprinkler", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Preston", rate: "15%", loc: "Tazendeer Ruins (Nekrotafeyo)", dlc: "Base Game", red: "Make it rain lead." },
+  { id: "bekah", name: "Bekah", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Legendary", farmable: false, source: "Hammerlock's Legendary Hunts", rate: "100% (Challenge)", loc: "Galaxy / Sanctuary III", dlc: "Base Game", red: "Don't call me Shirley." },
+  { id: "wagon_wheel_ar", name: "Little Yeeti AR (Gatling)", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "The Yeti", rate: "15%", loc: "Skittermaw Basin (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Heavy hitter." },
+  { id: "lovemachine", name: "Love Drill AR", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Eleanor and the Heart", rate: "15%", loc: "Heart's Desire (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Straight to the heart." },
+  { id: "doktor_thorns", name: "Dowsing Rod", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: The Good, the Bad, and the Mordecai", rate: "100% (Quest)", loc: "Ashfall Peaks (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Find what you're looking for." },
+  { id: "wet_work", name: "Wet Work", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: A Peal of Annoyance", rate: "100% (Quest)", loc: "Bloodsun Canyon (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Clean up the mess." },
+
+  // MALIWAN ASSAULT RIFLES
+  { id: "cloud_kill_ar", name: "Evisceration Ruby (Maliwan)", cat: "Assault Rifle", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Katagawa Jr.", rate: "16.5%", loc: "Atlas HQ (Promethea)", dlc: "Base Game", red: "Cut deep." },
+
+  // TEDIORE ASSAULT RIFLES
+  { id: "super_shredifier_ar", name: "Faisor", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Princess Tarantella II", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Underbarrel shotgun!" },
+
+  // TORGUE ASSAULT RIFLES
+  { id: "laser_sploder", name: "Laser-Sploder", cat: "Assault Rifle", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Princess Tarantella II", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "EXPLOSIONS AND LASERS!" },
+  { id: "alchemist", name: "The Alchemist", cat: "Assault Rifle", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "DJ DeadSk4g", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Turning lead into gold." },
+  { id: "juliet_dazzle", name: "Juliet's Dazzle", cat: "Assault Rifle", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Aurelia", rate: "15%", loc: "Blackbarrel Cellars (Eden-6)", dlc: "Base Game", red: "Dazzling." },
+  { id: "blister_torgue", name: "Firing Range Reward (Torgue)", cat: "Assault Rifle", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Side Quest / Firing Range", rate: "100% (Quest)", loc: "Sanctuary III", dlc: "Base Game", red: "Bullseye." },
+  { id: "goo_gun", name: "Gargoyle AR (Goo)", cat: "Assault Rifle", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Dickon Goyle", rate: "33%", loc: "The Blastplains (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Stick around." },
+
+  // VLADOF ASSAULT RIFLES
+  { id: "shredifier", name: "Shredifier", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Titan", rate: "15%", loc: "Slaughter Shaft", dlc: "Base Game", red: "Shred them all." },
+  { id: "lucius", name: "Lucians Call", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Blue Fire", rate: "15%", loc: "Slaughterstar 3000", dlc: "Base Game", red: "I am the light." },
+  { id: "dictator", name: "The Dictator", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Agonizer 9000", rate: "16.5%", loc: "Guts of Carnivora (Pandora)", dlc: "Base Game", red: "Bipod for maximum dakka." },
+  { id: "ogre", name: "Ogre", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Anointed Alpha", rate: "15%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "It's all ogre now." },
+  { id: "damned", name: "Damned", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Demoskaggon", rate: "15%", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Welcome to hell." },
+  { id: "boom_sickle", name: "Sickle", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Warden", rate: "16.5%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "Hammer and sickle." },
+  { id: "scarab", name: "Scoville AR (Torgue)", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Rapid fire." },
+
+  // ==================== REMAINING SHOTGUNS ====================
+  // HYPERION SHOTGUNS
+  { id: "conference_call", name: "Conference Call", cat: "Shotgun", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Katagawa Jr.", rate: "16.5%", loc: "Atlas HQ (Promethea)", dlc: "Base Game", red: "Don't mind me, I'm just syner-gizing." },
+  { id: "butcher", name: "The Butcher", cat: "Shotgun", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Loot-O-Gram / Dinklebot", rate: "25%", loc: "Skywell-27 / Crazy Earl", dlc: "Base Game", red: "Fresh meat!" },
+  { id: "brainsucker", name: "Brainstormer", cat: "Shotgun", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Katagawa Ball", rate: "15%", loc: "Skywell-27 (Promethea)", dlc: "Base Game", red: "Big brain time." },
+  { id: "heart_breaker", name: "Heart Breaker", cat: "Shotgun", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Amach", rate: "15%", loc: "Cursehaven (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Love stinks." },
+  { id: "slow_hand", name: "Slow Hand", cat: "Shotgun", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Empowered Scholar", rate: "15%", loc: "Dustbound Archives (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Take it slow." },
+  { id: "convergence", name: "Convergence", cat: "Shotgun", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Shiverous the Unscathed", rate: "15%", loc: "Negul Neshai (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Converge on the target." },
+  { id: "insider", name: "The Insider", cat: "Shotgun", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "The Ruiner", rate: "33%", loc: "Crater's Edge (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Inside job." },
+
+  // JAKOBS SHOTGUNS
+  { id: "one_pump_chomp", name: "One Pump Chump", cat: "Shotgun", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "One Punch", rate: "15%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "One punch!" },
+  { id: "trevanator_jakobs", name: "Tidal Wave", cat: "Shotgun", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Mouthpiece", rate: "15%", loc: "Ascension Bluff (Pandora)", dlc: "Base Game", red: "Surf's up!" },
+  { id: "bitch_jakobs", name: "Stagecoach", cat: "Shotgun", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "World Drop / Rare Spawns", rate: "World Drop", loc: "All Locations", dlc: "Base Game", red: "Ride the stagecoach." },
+  { id: "gatling_shotgun", name: "Tig's Boom", cat: "Shotgun", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "The Ruiner", rate: "33%", loc: "Crater's Edge (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Boom goes the dynamite." },
+  { id: "rotten_fish", name: "Shotgun 1340", cat: "Shotgun", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: Bad Reception", rate: "100% (Quest)", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "I'm a talking gun!" },
+  { id: "thorn_jakobs", name: "Robin's Call", cat: "Shotgun", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Vault Card 1", rate: "100% (Keys)", loc: "Vault Card Menu", dlc: "DLC 6: Director's Cut", red: "Rob from the rich." },
+
+  // MALIWAN SHOTGUNS
+  { id: "flakker", name: "Flakker", cat: "Shotgun", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "The Rampager", rate: "15%", loc: "The Forgotten Basilica (Promethea)", dlc: "Base Game", red: "Flak off." },
+  { id: "redline", name: "Redline", cat: "Shotgun", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Road Dog", rate: "10%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Redline to the limit." },
+  { id: "bangstick", name: "Bangstick", cat: "Shotgun", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "World Drop / Rare Spawns", rate: "World Drop", loc: "All Locations", dlc: "Base Game", red: "This is my boomstick!" },
+  { id: "brock_smash", name: "Critical Thug", cat: "Shotgun", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Scraptrap Prime", rate: "33%", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Thug life." },
+  { id: "spade", name: "Spade", cat: "Shotgun", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Jackbot", rate: "30%", loc: "VIP Tower (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Ace of spades." },
+  { id: "brightside", name: "Brightside", cat: "Shotgun", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Locomöbius", rate: "15%", loc: "Sapphire's Run (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Always look on the bright side." },
+  { id: "splattergun_shotgun", name: "Pherenike's Chakram", cat: "Shotgun", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Slice and return." },
+  { id: "moxxi_shotgun", name: "Moxxi's Creamer", cat: "Shotgun", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Slaughterhouse 3000", rate: "100% (Quest)", loc: "Cistern of Slaughter", dlc: "Base Game", red: "Cream of the crop." },
+
+// ==================== REMAINING SNIPERS ====================
+  // DAHL SNIPERS
+  { id: "brash_sniper", name: "Brash Sniper", cat: "Sniper", mfg: "Dahl", rarity: "Unique", farmable: false, source: "Quest: The Feeble and the Furious", rate: "100% (Quest)", loc: "Devil's Razor (Pandora)", dlc: "Base Game", red: "Sharp and bold." },
+  { id: "malak_s_bane", name: "Malak's Bane", cat: "Sniper", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Anointed X-2 / X-3", rate: "15%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "The curse of Malak." },
+  { id: "kaos_sniper", name: "AutoAimé", cat: "Sniper", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "The Yeti", rate: "15%", loc: "Skittermaw Basin (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Never miss." },
+
+  // HYPERION SNIPERS
+  { id: "ashen_sniper", name: "Ashen", cat: "Sniper", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "From the ashes." },
+  { id: "hyperion_sniper_dot", name: "Firestarter", cat: "Sniper", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Side Quest Reward", rate: "100% (Quest)", loc: "Various", dlc: "Base Game", red: "Light the fuse." },
+
+  // JAKOBS SNIPERS
+  { id: "monocle", name: "The Monocle", cat: "Sniper", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Indo Tyrant", rate: "15%", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "Quite right, old chap." },
+  { id: "cocky_bastard", name: "Cocky Bastard", cat: "Sniper", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "The Rampager", rate: "15%", loc: "The Forgotten Basilica (Promethea)", dlc: "Base Game", red: "I'm a cocky bastard." },
+  { id: "headsmen_s_shot", name: "Headsplosion", cat: "Sniper", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "King Gnasher", rate: "15%", loc: "Ambermire (Eden-6)", dlc: "Base Game", red: "Mind blown." },
+  { id: "wedding_invitation", name: "Wedding Invitation", cat: "Sniper", mfg: "Jakobs", rarity: "Legendary", farmable: false, source: "Broken Hearts Day Event", rate: "100% (Event)", loc: "Event Reward / Mail", dlc: "Broken Hearts Day", red: "Till death do us part." },
+  { id: "unseen_threat", name: "Unseen Threat", cat: "Sniper", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Amach", rate: "15%", loc: "Cursehaven (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Deadly precision." },
+  { id: "xk38_sniper", name: "Longbow Sniper (Jakobs)", cat: "Sniper", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: The Good, the Bad, and the Mordecai", rate: "100% (Quest)", loc: "Ashfall Peaks (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Long range." },
+
+  // MALIWAN SNIPERS
+  { id: "stark_krakatoa", name: "Stark Krakatoa", cat: "Sniper", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "The Rampager", rate: "15%", loc: "The Forgotten Basilica (Promethea)", dlc: "Base Game", red: "Erupt with power." },
+  { id: "storm", name: "Storm", cat: "Sniper", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Katagawa Jr.", rate: "16.5%", loc: "Atlas HQ (Promethea)", dlc: "Base Game", red: "A storm is coming." },
+  { id: "firestorm_sniper", name: "Firestorm (Sniper)", cat: "Sniper", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Katagawa Jr.", rate: "16.5%", loc: "Atlas HQ (Promethea)", dlc: "Base Game", red: "Bring the heat." },
+  { id: "soleki_protocol", name: "Soleki Protocol", cat: "Sniper", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "Protocol engaged." },
+
+  // VLADOF SNIPERS
+  { id: "ashen_sniper_vladof", name: "Woodblocker", cat: "Sniper", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "The Graveward", rate: "10%", loc: "The Floating Tomb (Eden-6)", dlc: "Base Game", red: "Wood you believe it?" },
+  { id: "narp", name: "Narp", cat: "Sniper", mfg: "Vladof", rarity: "Unique", farmable: false, source: "Quest: Hot Funk, Cool Air", rate: "100% (Quest)", loc: "The Spendopticon (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Nope." },
+  { id: "janus_sniper", name: "Brash Sniper (Vladof)", cat: "Sniper", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Rapid bolts." },
+
+  // ==================== REMAINING HEAVY WEAPONS ====================
+  // ATLAS HEAVY
+  { id: "rubys_wrath", name: "Ruby's Wrath", cat: "Heavy", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Prudence / Trial Bosses", rate: "15%", loc: "Trial of Fervor", dlc: "Base Game", red: "Wrath of the dragon." },
+
+  // COV HEAVY
+  { id: "rynah", name: "RYNAH VII", cat: "Heavy", mfg: "COV", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "Heavy artillery." },
+  { id: "homing_cov_heavy", name: "Globetrotter", cat: "Heavy", mfg: "COV", rarity: "Legendary", farmable: true, source: "Scourge the Invincible Martyr", rate: "15%", loc: "Minos Prime", dlc: "Takedown: Guardian", red: "Around the world." },
+
+  // TORGUE HEAVY
+  { id: "hive", name: "The Hive", cat: "Heavy", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Princess Tarantella II", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Buzz buzz." },
+  { id: "nukem", name: "Nukem", cat: "Heavy", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "The Black Market / World Drop", rate: "15%", loc: "Various", dlc: "Base Game", red: "Atomic blast." },
+  { id: "jericho", name: "Jericho", cat: "Heavy", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "The Handsome Jackpot / Freddie", rate: "33%", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Mortar strike." },
+  { id: "creamhater", name: "Creamhater", cat: "Heavy", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Bad Vibrations", rate: "100% (Quest)", loc: "The Spendopticon (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "No cream for you." },
+  { id: "tunguska", name: "Tunguska", cat: "Heavy", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "World Drop / Rare Spawns", rate: "World Drop", loc: "All Locations", dlc: "Base Game", red: "Massive impact." },
+
+  // VLADOF HEAVY
+  { id: "mongol", name: "Mongol", cat: "Heavy", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Azalea", rate: "15%", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "Horde of rockets." },
+  { id: "ion_cannon", name: "Ioncannon", cat: "Heavy", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Fabricator", rate: "33%", loc: "Jack's Secret (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Charge and fire." },
+  { id: "major_kong", name: "Major Kong", cat: "Heavy", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "The Ruiner", rate: "33%", loc: "Crater's Edge (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Ride the bomb." },
+  { id: "emptiness", name: "Emptiness", cat: "Heavy", mfg: "Vladof", rarity: "Unique", farmable: false, source: "Quest: The Call of Gythian", rate: "100% (Quest)", loc: "Heart's Desire (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Hollow out." },
+
+  // ==================== BATCH 5: ALL REMAINING RED-TEXT UNIQUES & LEGENDARIES ====================
+  // UNIQUE & REMAINING PISTOLS
+  { id: "buttplug", name: "Buttplug", cat: "Pistol", mfg: "Jakobs", rarity: "Unique", farmable: true, source: "Dumptruck", rate: "15%", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "It's a hard knock life." },
+  { id: "chomper_pistol", name: "Chomper", cat: "Pistol", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Skag Dog Days", rate: "100% (Quest)", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Chomp, chomp!" },
+  { id: "sellout", name: "Sellout", cat: "Pistol", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Quest: Sell Out", rate: "100% (Quest)", loc: "Ambermire (Eden-6)", dlc: "Base Game", red: "Hey there, superfan!" },
+  { id: "bone_shredder", name: "Bone Shredder", cat: "Pistol", mfg: "COV", rarity: "Unique", farmable: true, source: "Crushjaw", rate: "15%", loc: "Cathedral of the Twin Gods", dlc: "Base Game", red: "The Lead Wind Blows." },
+  { id: "dead_chamber", name: "Dead Chamber", cat: "Pistol", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: Raiders of the Lost Rock", rate: "100% (Quest)", loc: "Reliance (Eden-6)", dlc: "Base Game", red: "Six bullets, more than enough." },
+  { id: "rogue_sight", name: "Rogue-Sight", cat: "Pistol", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Story: Going Rogue", rate: "100% (Story)", loc: "Ambermire (Eden-6)", dlc: "Base Game", red: "See the unseen." },
+  { id: "the_blanc", name: "The Blanc", cat: "Pistol", mfg: "Dahl", rarity: "Unique", farmable: false, source: "Quest: Witch's Brew", rate: "100% (Quest)", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "Blank slate." },
+  { id: "the_bridgeman", name: "The Leech", cat: "Pistol", mfg: "Tediore", rarity: "Unique", farmable: true, source: "Queen Ant Wanette", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Suck it up." },
+  { id: "kenulox_pistol", name: "Cold Shoulder (Pistol)", cat: "Pistol", mfg: "Vladof", rarity: "Unique", farmable: false, source: "Quest: Cold as the Grave", rate: "100% (Quest)", loc: "Blackbarrel Cellars (Eden-6)", dlc: "Base Game", red: "Give 'em the cold shoulder." },
+  { id: "sureshot", name: "Sureshot", cat: "Pistol", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: On the Blood Path", rate: "100% (Quest)", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "Never miss a beat." },
+  { id: "lovemachine_pistol", name: "Heart Breaker Pistol", cat: "Pistol", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Heart of Gold", rate: "100% (Quest)", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "A piece of my heart." },
+  { id: "auto_aim_pistol", name: "The Cure (Pistol)", cat: "Pistol", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: Sinister Sounds", rate: "100% (Quest)", loc: "Cursehaven (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "What ails you." },
+  { id: "frozen_pistol_dlc2", name: "Mutant (Pistol)", cat: "Pistol", mfg: "Jakobs", rarity: "Unique", farmable: true, source: "Kukuwajack", rate: "15%", loc: "Negul Neshai (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Evolve." },
+  { id: "peashooter", name: "Peashooter", cat: "Pistol", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: The Dandy and Damsel", rate: "100% (Quest)", loc: "The Blastplains (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Small but fierce." },
+  { id: "bubble_blaster", name: "Bubble Blaster", cat: "Pistol", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Quest: Riding to Ruin", rate: "100% (Quest)", loc: "Vestige (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Pop!" },
+  { id: "splinter_pistol", name: "Splinter", cat: "Pistol", mfg: "COV", rarity: "Unique", farmable: false, source: "Quest: Dirty Deeds", rate: "100% (Quest)", loc: "Bloodsun Canyon (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Under your skin." },
+  { id: "gilded_pistol", name: "Unkempt Harold (Unique)", cat: "Pistol", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Saurian Synth", rate: "100% (Quest)", loc: "Obsidian Forest (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Lucky day." },
+  { id: "limoge", name: "Limoge", cat: "Pistol", mfg: "COV", rarity: "Unique", farmable: false, source: "Quest: Krieg's On Fire", rate: "100% (Quest)", loc: "Castle Crimson (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Burn baby." },
+  { id: "crit_pistol_dlc6", name: "Free Radical (Proto)", cat: "Pistol", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Quest: Mysteriouslier: Ghost of Karass Canyon", rate: "100% (Quest)", loc: "Karass Canyon (Pandora)", dlc: "DLC 6: Director's Cut", red: "Radical!" },
+
+  // UNIQUE & REMAINING SMGs
+  { id: "kevin_konundrum", name: "Kevin's Konundrum", cat: "SMG", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Quest: Kevin's Konundrum", rate: "100% (Quest)", loc: "Sanctuary III", dlc: "Base Game", red: "Meow?" },
+  { id: "emp5_unique", name: "E-Gone", cat: "SMG", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Quest: Technical NOGout", rate: "100% (Quest)", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Don't cross the streams." },
+  { id: "kill_o_the_wisp", name: "Kill-o'-the-Wisp", cat: "Shotgun", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Katagawa Ball", rate: "15%", loc: "Skywell-27 (Promethea)", dlc: "Base Game", red: "Some say it leads you to your fate." },
+  { id: "polyaimourous", name: "Polyaimourous", cat: "SMG", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Broken Hearts Day Event", rate: "100% (Event)", loc: "Event Reward / Mail", dlc: "Broken Hearts Day", red: "Spread the love." },
+  { id: "cold_shoulder", name: "Cold Shoulder", cat: "SMG", mfg: "Vladof", rarity: "Unique", farmable: false, source: "Quest: Cold as the Grave", rate: "100% (Quest)", loc: "Blackbarrel Cellars (Eden-6)", dlc: "Base Game", red: "Chilly reception." },
+  { id: "the_emp", name: "9-Volt", cat: "SMG", mfg: "Dahl", rarity: "Unique", farmable: true, source: "Killavolt", rate: "16.5%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "Lick the terminals." },
+  { id: "mendel_multivitamin_smg", name: "L0V3M4CH1N3", cat: "SMG", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Baby Dancer", rate: "100% (Quest)", loc: "Sanctuary III", dlc: "Base Game", red: "I love you, guys." },
+  { id: "the_horizon", name: "The Horizon", cat: "Shotgun", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Maxitrillion", rate: "15%", loc: "Voracious Canopy (Eden-6)", dlc: "Base Game", red: "Beyond the event horizon." },
+  { id: "the_boring_gun", name: "The Boring Gun", cat: "Shotgun", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Baron Noggin", rate: "15%", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Not a flamethrower either." },
+  { id: "fearmonger", name: "Fearmonger", cat: "Shotgun", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Captain Haunt", rate: "15%", loc: "The Heck Hole", dlc: "Bloody Harvest", red: "Nothing to fear." },
+  { id: "just_kaus", name: "Just Kaus", cat: "SMG", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: One Man's Treasure", rate: "100% (Quest)", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Just because." },
+  { id: "la_varlope", name: "La Varlope", cat: "SMG", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: The Case of Wainwright Jakobs", rate: "100% (Quest)", loc: "The Lodge (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Smooth it over." },
+  { id: "the_chalice", name: "The Chalice", cat: "SMG", mfg: "Dahl", rarity: "Unique", farmable: false, source: "Quest: Call of the Deep", rate: "100% (Quest)", loc: "Cankerwood (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Drink deep." },
+  { id: "mother_too", name: "Mother Too", cat: "SMG", mfg: "Tediore", rarity: "Unique", farmable: false, source: "Quest: Money Back Guarantee", rate: "100% (Quest)", loc: "Vestige (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Like mother, like daughter." },
+  { id: "lickety_split", name: "Lickety Split", cat: "SMG", mfg: "Dahl", rarity: "Unique", farmable: false, source: "Quest: The Legend of McSmugger", rate: "100% (Quest)", loc: "The Blastplains (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Quick as a flash." },
+  { id: "boogeyman_pat1", name: "P.A.T. Mk. I", cat: "SMG", mfg: "Tediore", rarity: "Unique", farmable: false, source: "Quest: Check, Please", rate: "100% (Quest)", loc: "Sapphire's Run (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Version 1.0." },
+  { id: "boogeyman_pat2", name: "P.A.T. Mk. II", cat: "SMG", mfg: "Tediore", rarity: "Unique", farmable: false, source: "Quest: Laid to Rust", rate: "100% (Quest)", loc: "Castle Crimson (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Version 2.0." },
+  { id: "ionic_disruptor", name: "Ionic Disruptor", cat: "Sniper", mfg: "Jakobs", rarity: "Unique", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "Bypass shields." },
+
+  // UNIQUE & REMAINING ASSAULT RIFLES
+  { id: "hand_of_glory", name: "Hand of Glory", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Anointed X-2 / X-3", rate: "15%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "By the right hand." },
+  { id: "try_bolt", name: "Try-Bolt", cat: "Assault Rifle", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Warden", rate: "16.5%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "Three times the charm." },
+  { id: "good_juju", name: "Good Juju", cat: "Assault Rifle", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Rampager (Mayhem 4+)", rate: "15%", loc: "The Forgotten Basilica (Promethea)", dlc: "Base Game", red: "Kinda, sorta, maybe." },
+  { id: "zheitsevs_eruption", name: "Zheitsev's Eruption", cat: "Heavy", mfg: "COV", rarity: "Legendary", farmable: true, source: "Titan (Mayhem 4+)", rate: "15%", loc: "Slaughter Shaft", dlc: "Base Game", red: "Volatile." },
+  { id: "ambers_ar", name: "Amber Management", cat: "Assault Rifle", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Dynasty Dash: Floodmoor Basin", rate: "100% (Quest)", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "Preserve the past." },
+  { id: "earworm", name: "Earworm", cat: "Assault Rifle", mfg: "Dahl", rarity: "Unique", farmable: true, source: "Graveward (Event)", rate: "15%", loc: "The Floating Tomb (Eden-6)", dlc: "Base Game", red: "Can't get it out of my head." },
+  { id: "the_hawt_pain", name: "Hot Drop", cat: "Heavy", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Cannonization", rate: "100% (Quest)", loc: "Devil's Razor (Pandora)", dlc: "Base Game", red: "Comin' in hot!" },
+  { id: "traitors_death", name: "Traitor's Death", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: Witch's Brew", rate: "100% (Quest)", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "Death to traitors." },
+  { id: "pa_rifle", name: "PA's Rifle", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: Homestead (Part 3)", rate: "100% (Quest)", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Get off my lawn!" },
+  { id: "la_varlope_ar", name: "Brad Luck", cat: "Assault Rifle", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Winner Takes All", rate: "100% (Quest)", loc: "The Spendopticon (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Tough break." },
+  { id: "digbys_smooth_tube", name: "Digby's Smooth Tube", cat: "Assault Rifle", mfg: "Dahl", rarity: "Unique", farmable: false, source: "Quest: Acid Trip", rate: "100% (Quest)", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Smooth jazz." },
+  { id: "melt_facer", name: "Melt Facer", cat: "Shotgun", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Raging Bot", rate: "100% (Quest)", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Face melter." },
+  { id: "stauros_burn", name: "Stauros' Burn", cat: "Assault Rifle", mfg: "COV", rarity: "Legendary", farmable: true, source: "Wendigo", rate: "15%", loc: "Cankerwood (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Eternal flame." },
+  { id: "mutant_ar", name: "Mutant", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Kukuwajack", rate: "15%", loc: "Negul Neshai (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Mutate and survive." },
+  { id: "soulrender_unique", name: "Seeryul Killur", cat: "Assault Rifle", mfg: "COV", rarity: "Legendary", farmable: true, source: "Tom and Xam", rate: "15%", loc: "Heart's Desire (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Part of a balanced breakfast." },
+  { id: "stonethrower", name: "Stonethrower", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Kormash", rate: "33%", loc: "Obsidian Forest (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Glass houses." },
+  { id: "containment_breach", name: "Containment Breach", cat: "Assault Rifle", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Meatman Prophecy", rate: "100% (Quest)", loc: "The Blastplains (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Seal the doors!" },
+  { id: "web_slinger", name: "Web Slinger", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Scourge the Invincible Martyr", rate: "15%", loc: "Minos Prime", dlc: "Takedown: Guardian", red: "Does whatever a spider can." },
+  { id: "dowsing_rod", name: "Dowsing Rod (Legendary)", cat: "Assault Rifle", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Garriden Loch", rate: "33%", loc: "Obsidian Forest (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Strike oil." },
+  { id: "lovemachine_ar", name: "Lovestruck Beast", cat: "Assault Rifle", mfg: "COV", rarity: "Unique", farmable: false, source: "Quest: Krieg's On Fire", rate: "100% (Quest)", loc: "Castle Crimson (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Love hurts." },
+  { id: "free_radical_ar", name: "Blade Fury", cat: "Assault Rifle", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Vault Card 2", rate: "100% (Keys)", loc: "Vault Card Menu", dlc: "DLC 6: Director's Cut", red: "Sharp shooter." },
+  { id: "troubleshooter", name: "Troubleshooter", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Vault Card 2", rate: "100% (Keys)", loc: "Vault Card Menu", dlc: "DLC 6: Director's Cut", red: "Elemental adaptation." },
+  { id: "gold_rush", name: "Gold Rush", cat: "SMG", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Vault Card 3", rate: "100% (Keys)", loc: "Vault Card Menu", dlc: "DLC 6: Director's Cut", red: "Strike gold." },
+  { id: "creeping_death", name: "Creeping Death", cat: "Shotgun", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Aurelia", rate: "15%", loc: "Blackbarrel Cellars (Eden-6)", dlc: "Base Game", red: "So let it be written." },
+  { id: "polybius", name: "Polybius", cat: "Shotgun", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Billy, the Anointed", rate: "15%", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "Urban legend." },
+  { id: "nimble_jack", name: "Nimble Jack", cat: "Shotgun", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Handsome Jackie", rate: "15%", loc: "Skywell-27 (Promethea)", dlc: "Base Game", red: "Jack be nimble." },
+  { id: "garcia", name: "The Garcia", cat: "Shotgun", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Chonk Stomp", rate: "15%", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "A nod to Jerry." },
+  { id: "tk_wave", name: "T.K's Wave", cat: "Shotgun", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Dumptruck", rate: "15%", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Ride the wave, dude!" },
+  { id: "chomper_shotgun", name: "The Shoddy", cat: "Shotgun", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Malevolent Practice", rate: "100% (Quest)", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "Works every time, half the time." },
+  { id: "kepler_shotgun", name: "Kevin's Chilly", cat: "Shotgun", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Quest: Kevin's Konundrum", rate: "100% (Quest)", loc: "Sanctuary III", dlc: "Base Game", red: "Freeze!" },
+  { id: "the_splinter", name: "Fingerbiter", cat: "Shotgun", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: Don't Truck with Eden-6", rate: "100% (Quest)", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Watch your fingers." },
+  { id: "thumper", name: "The Thumper", cat: "Shotgun", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Boom Boom Boomtown", rate: "100% (Quest)", loc: "Devil's Razor (Pandora)", dlc: "Base Game", red: "Thump, thump." },
+  { id: "splatter_gun_sg", name: "Vosk's Deathgrip", cat: "Shotgun", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Troy Calypso (Mayhem 4+)", rate: "15%", loc: "The Great Vault (Pandora)", dlc: "Base Game", red: "Hold tight." },
+  { id: "flama_diddle", name: "Flama Diddle", cat: "Shotgun", mfg: "Tediore", rarity: "Legendary", farmable: true, source: "Vincent", rate: "33%", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Diddle diddle." },
+  { id: "sacrificial_lamb", name: "Sacrificial Lamb", cat: "Shotgun", mfg: "Tediore", rarity: "Unique", farmable: false, source: "Quest: The Madness Beneath", rate: "100% (Quest)", loc: "Dustbound Archives (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "To the slaughter." },
+  { id: "the_ Cure", name: "The Cure", cat: "Shotgun", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: Sinister Sounds", rate: "100% (Quest)", loc: "Cursehaven (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Heal thyself." },
+  { id: "frequency", name: "Frequency", cat: "Shotgun", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Abbadoxis", rate: "33%", loc: "The Blastplains (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Tune in." },
+  { id: "chandeliers", name: "Chandelier", cat: "Shotgun", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Off the Rails", rate: "100% (Quest)", loc: "Ashfall Peaks (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Swing from it." },
+  { id: "splatter_sg_dlc3", name: "Dakota", cat: "Shotgun", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: The Dandy and Damsel", rate: "100% (Quest)", loc: "The Blastplains (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Frontier justice." },
+  { id: "blind_sage", name: "Blind Sage", cat: "Shotgun", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Evil Brick / Evil Mordecai", rate: "15%", loc: "Vaulthalla (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Wisdom in darkness." },
+  { id: "critical_thug_v2", name: "Critical Thug (x2)", cat: "Shotgun", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "Double trouble." },
+  { id: "creamer_v2", name: "Fearmonger (Unique)", cat: "Shotgun", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Bloody Harvest Challenge", rate: "100% (Event)", loc: "The Heck Hole", dlc: "Bloody Harvest", red: "Spooky." },
+
+  // UNIQUE & REMAINING SNIPERS & HEAVY WEAPONS
+  { id: "asm", name: "ASMD", cat: "Sniper", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Artemis", rate: "15%", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "Shock combo!" },
+  { id: "stalker", name: "Stalker", cat: "Sniper", mfg: "Dahl", rarity: "Legendary", farmable: true, source: "Captain Haunt", rate: "15%", loc: "The Heck Hole", dlc: "Bloody Harvest", red: "Hunt in the dark." },
+  { id: "tankman_shield", name: "Tankman's Shield", cat: "Sniper", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Captain Traunt (Mayhem 4+)", rate: "16.5%", loc: "Athenas", dlc: "Base Game", red: "Stack your kills." },
+  { id: "masterwork_crossbow", name: "Masterwork Crossbow", cat: "Sniper", mfg: "Hyperion", rarity: "Legendary", farmable: true, source: "Urist Enforcer", rate: "15%", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "Medieval precision." },
+  { id: "kenulox", name: "Kenulox", cat: "Sniper", mfg: "Dahl", rarity: "Unique", farmable: false, source: "Quest: Malevolent Practice", rate: "100% (Quest)", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "Sharp edge." },
+  { id: "soleki_unique", name: "Soleki Protocol (Unique)", cat: "Sniper", mfg: "Maliwan", rarity: "Unique", farmable: false, source: "Quest: Technical NOGout", rate: "100% (Quest)", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Horizontal or vertical?" },
+  { id: "stalker_unique", name: "Cold Shoulder Sniper", cat: "Sniper", mfg: "Vladof", rarity: "Unique", farmable: false, source: "Quest: Just Desserts", rate: "100% (Quest)", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Sweet revenge." },
+  { id: "the_hunt_ed", name: "The Hunt(ed)", cat: "Sniper", mfg: "Jakobs", rarity: "Unique", farmable: true, source: "Muldock, the Anointed", rate: "15%", loc: "Floodmoor Basin (Eden-6)", dlc: "Base Game", red: "Robot hunter." },
+  { id: "the_hunt_er", name: "The Hunt(er)", cat: "Sniper", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: Sell Out", rate: "100% (Quest)", loc: "Ambermire (Eden-6)", dlc: "Base Game", red: "The thrill of the chase." },
+  { id: "the_hunt_ress", name: "The Hunt(ress)", cat: "Sniper", mfg: "Jakobs", rarity: "Unique", farmable: false, source: "Quest: Wildlife Conservation", rate: "100% (Quest)", loc: "Konrad's Hold (Pandora)", dlc: "Base Game", red: "Creature killer." },
+  { id: "null_pointer", name: "Null Pointer", cat: "Sniper", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Story: Beneath the Meridian", rate: "100% (Story)", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "0x00000000" },
+  { id: "seven_sense_sniper", name: "Septimator Prime", cat: "Sniper", mfg: "Vladof", rarity: "Legendary", farmable: true, source: "Evil Brick / Evil Mordecai", rate: "15%", loc: "Vaulthalla (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Seven times over." },
+  { id: "binary_operator", name: "Binary Operator", cat: "Sniper", mfg: "Maliwan", rarity: "Legendary", farmable: true, source: "Arms Race Chests / Harker", rate: "15%", loc: "Stormblind Complex", dlc: "DLC 5: Designer's Cut", red: "1 or 0." },
+  { id: "bird_of_prey", name: "Bird of Prey", cat: "Sniper", mfg: "Jakobs", rarity: "Legendary", farmable: true, source: "Vault Card 1", rate: "100% (Keys)", loc: "Vault Card Menu", dlc: "DLC 6: Director's Cut", red: "Swoop down." },
+  { id: "scourge", name: "Scourge", cat: "Heavy", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Brood Mother", rate: "15%", loc: "The Pyre of Stars (Nekrotafeyo)", dlc: "Base Game", red: "Swarm of rockets." },
+  { id: "agony", name: "Agonizer 1500", cat: "Heavy", mfg: "COV", rarity: "Unique", farmable: false, source: "Quest: Dump on Dumptruck", rate: "100% (Quest)", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Feel the agony." },
+  { id: "the_gettleburger", name: "Gettleburger", cat: "Heavy", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Dynasty Diner", rate: "100% (Quest)", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Order up!" },
+  { id: "portals_heavy", name: "Lump (Red Text - Freeman)", cat: "Heavy", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Warden", rate: "16.5%", loc: "The Anvil (Eden-6)", dlc: "Base Game", red: "The right man in the wrong place." },
+  { id: "satisfaction", name: "Satisfaction", cat: "Heavy", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Wayward Tether", rate: "33%", loc: "Bloodsun Canyon (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Can't get no..." },
+  { id: "plumage", name: "Plumage", cat: "Heavy", mfg: "Atlas", rarity: "Legendary", farmable: true, source: "Wayward Tether", rate: "33%", loc: "Bloodsun Canyon (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Show your feathers." },
+  { id: "hot_drop_dlc4", name: "Mother Too Heavy", cat: "Heavy", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Brainstorm", rate: "100% (Quest)", loc: "Sapphire's Run (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Heavy thoughts." },
+  { id: "creamer_heavy", name: "Creamer (Heavy)", cat: "Heavy", mfg: "Torgue", rarity: "Legendary", farmable: true, source: "Junpai Goat Eater", rate: "33%", loc: "The Spendopticon (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Non-dairy." },
+
+  // UNIQUE SHIELDS, GRENADES & ARTIFACTS
+  { id: "golden_touch", name: "Golden Touch", cat: "Shield", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Golden Calves", rate: "100% (Quest)", loc: "Ascension Bluff (Pandora)", dlc: "Base Game", red: "Everything turns to gold." },
+  { id: "loop_of_4ng3l", name: "Loop of 4N631", cat: "Shield", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Childhood's End", rate: "100% (Quest)", loc: "Konrad's Hold (Pandora)", dlc: "Base Game", red: "Protect you always." },
+  { id: "mendels_multivitamin", name: "Mendel's Multivitamin Shield", cat: "Shield", mfg: "Anshin", rarity: "Unique", farmable: false, source: "Quest: Holy Spirits", rate: "100% (Quest)", loc: "Athenas", dlc: "Base Game", red: "Take your vitamins!" },
+  { id: "mr_caffeine", name: "Mr. Caffeine Shield", cat: "Shield", mfg: "Anshin", rarity: "Unique", farmable: false, source: "Quest: Rise and Grind", rate: "100% (Quest)", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "Wake up!" },
+  { id: "ms_moxxis_embrace", name: "Moxxi's Embrace (Base)", cat: "Shield", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: Kill Killavolt", rate: "100% (Quest)", loc: "Lectra City (Promethea)", dlc: "Base Game", red: "Feel the love." },
+  { id: "band_of_sitorak", name: "Band of Sitorak", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "The Unstoppable", rate: "15%", loc: "Ambermire (Eden-6)", dlc: "Base Game", red: "Unstoppable force." },
+  { id: "alchemist_shield", name: "The Transformer (Unique - Deluxe)", cat: "Shield", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: It's Alive", rate: "100% (Quest)", loc: "Desolation's Edge (Nekrotafeyo)", dlc: "Base Game", red: "More than meets the eye." },
+  { id: "back_ham_unique", name: "Big Short", cat: "Shield", mfg: "Pangolin", rarity: "Unique", farmable: false, source: "Quest: Transaction-Packed", rate: "100% (Quest)", loc: "Desolation's Edge (Nekrotafeyo)", dlc: "Base Game", red: "Microtransactions!" },
+  { id: "shield_of_retribution", name: "Rico", cat: "Shield", mfg: "Pangolin", rarity: "Legendary", farmable: false, source: "Story: All Bets Off", rate: "100% (Story)", loc: "VIP Tower (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Reflect everything." },
+  { id: "ember_shield_dlc2", name: "Old God (Unique - Pearl)", cat: "Shield", mfg: "Hyperion", rarity: "Unique", farmable: false, source: "Quest: We Slass!", rate: "100% (Quest)", loc: "Skittermaw Basin (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Slass!" },
+  { id: "saurian_hide", name: "Saurian Hide", cat: "Shield", mfg: "Anshin", rarity: "Unique", farmable: false, source: "Quest: Saurian Synth", rate: "100% (Quest)", loc: "Obsidian Forest (Gehenna)", dlc: "DLC 3: Bounty of Blood", red: "Tough skin." },
+  { id: "the_sixth_sense_shield", name: "Plus Ultra (Unique)", cat: "Shield", mfg: "Pangolin", rarity: "Unique", farmable: false, source: "Quest: What Love Remains", rate: "100% (Quest)", loc: "Sapphire's Run (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "Break your limits." },
+  { id: "porcelain_pipe_bomb", name: "Porcelain Pipe Bomb", cat: "Grenade", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Raiders of the Lost Rock", rate: "100% (Quest)", loc: "Reliance (Eden-6)", dlc: "Base Game", red: "Flush 'em out." },
+  { id: "chocolate_thunder", name: "Chocolate Thunder", cat: "Grenade", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Quest: Just Desserts", rate: "100% (Quest)", loc: "The Droughts (Pandora)", dlc: "Base Game", red: "Boom." },
+  { id: "fungus_among_us", name: "Fungus Among Us", cat: "Grenade", mfg: "Tediore", rarity: "Unique", farmable: false, source: "Quest: Porta Prison", rate: "100% (Quest)", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Spore explosion." },
+  { id: "it_s_piss_unique", name: "Whispering Ice", cat: "Grenade", mfg: "Vladof", rarity: "Unique", farmable: false, source: "Story: Lair of the Harpy", rate: "100% (Story)", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "Cold whisper." },
+  { id: "null_grenade", name: "ECHO-2", cat: "Grenade", mfg: "Tediore", rarity: "Unique", farmable: true, source: "World Drop / Rare Spawns", rate: "World Drop", loc: "All Locations", dlc: "Base Game", red: "Recall notice." },
+  { id: "kategawa_grenade", name: "Kryll", cat: "Grenade", mfg: "Vladof", rarity: "Unique", farmable: false, source: "Quest: The Great Escape", rate: "100% (Quest)", loc: "The Compactor (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "Swarm!" },
+  { id: "hex_unique_dlc2", name: "Ringer", cat: "Grenade", mfg: "Atlas", rarity: "Unique", farmable: false, source: "Quest: The Nibblenomicon", rate: "100% (Quest)", loc: "The Lodge (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Dead ringer." },
+  { id: "fruit_cake", name: "Fruit Cake", cat: "Grenade", mfg: "Torgue", rarity: "Unique", farmable: false, source: "Mercenary Day / Mail", rate: "100% (Event)", loc: "In-Game Mail", dlc: "Base Game", red: "Happy Holidays!" },
+  { id: "road_warrior", name: "Road Warrior", cat: "Artifact", mfg: "Eridian", rarity: "Unique", farmable: false, source: "Story: Blood Drive", rate: "100% (Story)", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "Witness me!" },
+  { id: "el_dragon_art", name: "Phoenix Tears (Unique)", cat: "Artifact", mfg: "Eridian", rarity: "Unique", farmable: false, source: "Quest: Witch's Brew", rate: "100% (Quest)", loc: "Jakobs Estate (Eden-6)", dlc: "Base Game", red: "Second wind." },
+  { id: "vendetta", name: "Vendetta", cat: "Artifact", mfg: "Eridian", rarity: "Unique", farmable: false, source: "Quest: Burton Briggs", rate: "100% (Quest)", loc: "Cursehaven (Xylourgos)", dlc: "DLC 2: Guns, Love, and Tentacles", red: "Vengeance is mine." },
+
+  // ==================== LOOTLEMON SHIELDS ====================
+  { id: "all_in_shield", name: "All-in", cat: "Shield", mfg: "Anshin", rarity: "Unique", farmable: true, source: "Regaining One's Feet", rate: "100% (Quest)", loc: "Grand Opening (Handsome Jackpot)", dlc: "DLC 1: Handsome Jackpot", red: "" },
+  { id: "msrc_auto_dispensary", name: "MSRC Auto-Dispensary", cat: "Shield", mfg: "Hyperion", rarity: "Unique", farmable: true, source: "Healers and Dealers", rate: "100% (Quest)", loc: "Meridian Outskirts (Promethea)", dlc: "Base Game", red: "" },
+  { id: "re_router", name: "Re-Router", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Princess Tarantella II", rate: "15%", loc: "The Splinterlands (Pandora)", dlc: "Base Game", red: "" },
+  { id: "red_card", name: "Red Card", cat: "Shield", mfg: "Anshin", rarity: "Legendary", farmable: true, source: "Gigamind", rate: "15%", loc: "Meridian Metroplex (Promethea)", dlc: "Base Game", red: "" },
+  { id: "red_card_re_charger", name: "Red Card Re-Charger", cat: "Shield", mfg: "Anshin", rarity: "Unique", farmable: true, source: "World Drop / Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "revengenader", name: "Revengenader", cat: "Shield", mfg: "Pangolin", rarity: "Unique", farmable: true, source: "Maxitrillion", rate: "10%", loc: "Voracious Canopy (Eden-6)", dlc: "Base Game", red: "" },
+  { id: "deluxe_badass_combustor", name: "Deluxe Badass Combustor", cat: "Shield", mfg: "Anshin", rarity: "Unique", farmable: true, source: "Boost Mods", rate: "100% (Quest)", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "guilty_spark", name: "Guilty Spark", cat: "Shield", mfg: "Hyperion", rarity: "Unique", farmable: true, source: "Fantastic Fustercluck Pool", rate: "World Drop", loc: "Krieg Mind", dlc: "DLC 4: Psycho Krieg", red: "" },
+  { id: "limit_break", name: "Limit Break", cat: "Shield", mfg: "Pangolin", rarity: "Unique", farmable: true, source: "What Love Remains", rate: "100% (Quest)", loc: "Sapphire's Run (Krieg)", dlc: "DLC 4: Psycho Krieg", red: "" },
+
+  // ==================== LOOTLEMON CLASS MODS ====================
+  // ZANE
+  { id: "agent_zane", name: "Agent (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Zane Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "bulldog_zane", name: "Bulldog (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Zane Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "critical_mass_zane", name: "Critical Mass (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "" },
+  { id: "deceiver_zane", name: "Deceiver (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Zane Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "disruptor_zane", name: "Disruptor (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Zane Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "freedom_fighter_zane", name: "Freedom Fighter (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Zane Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "gadgeteer_zane", name: "Gadgeteer (Zane)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Zane Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+
+  // AMARA
+  { id: "acsetic_amara", name: "Acsetic (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Amara Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "artisan_amara", name: "Artisan (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Amara Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "avenger_amara", name: "Avenger (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Amara Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "brawler_amara", name: "Brawler (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Amara Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "deaths_blessings_amara", name: "Death's Blessings (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Legendary", farmable: true, source: "The Seer", rate: "30%", loc: "Scryer's Crypt (Nekrotafeyo)", dlc: "DLC 6: Director's Cut", red: "" },
+  { id: "mantis_amara", name: "Mantis (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Amara Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "master_amara", name: "Master (Amara)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Amara Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+
+  // MOZE
+  { id: "baby_boomer_moze", name: "Baby Boomer (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Moze Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "commander_moze", name: "Commander (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Moze Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "firewalker_moze", name: "Firewalker (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Moze Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "grenadier_moze", name: "Grenadier (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Moze Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "guzzler_moze", name: "Guzzler (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Moze Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "lemniscate_moze", name: "Lemniscate (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Moze Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "low_life_moze", name: "Low-Life (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Moze Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "marksman_moze", name: "Marksman (Moze)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "Moze Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+
+  // FL4K
+  { id: "bushmaster_fl4k", name: "Bushmaster (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "FL4K Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "darpaw_fl4k", name: "D.A.R.P.A.W. (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "FL4K Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "divergent_fl4k", name: "Divergent (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "FL4K Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "full_automaton_fl4k", name: "Full Automaton (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "FL4K Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "headcase_fl4k", name: "Headcase (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "FL4K Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "hellhound_fl4k", name: "Hellhound (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "FL4K Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "overdrive_fl4k", name: "Overdrive (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "FL4K Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" },
+  { id: "t4mer_fl4k", name: "T4mer (FL4K)", cat: "Class Mod", mfg: "Eridian", rarity: "Unique", farmable: true, source: "FL4K Pool", rate: "World Drop", loc: "Various", dlc: "Base Game", red: "" }
+];
